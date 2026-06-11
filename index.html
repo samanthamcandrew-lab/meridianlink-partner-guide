@@ -2,14 +2,14 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>MeridianLink Partner Journey — Gravitee</title>
+<title>MeridianLink Partner Journey — Gravitee Admin Guide</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: system-ui, -apple-system, sans-serif; background: #fff; color: #1a2b4a; padding: 24px 28px; max-width: 900px; margin: 0 auto; }
-h1 { font-size: 1rem; font-weight: 700; color: #0d1f3c; margin-bottom: 4px; }
+body { font-family: system-ui, -apple-system, sans-serif; background: #fff; color: #1a2b4a; padding: 24px 28px; max-width: 960px; margin: 0 auto; }
+h1 { font-size: 1.1rem; font-weight: 700; color: #0d1f3c; margin-bottom: 4px; }
 .doc-meta { font-size: 0.72rem; color: #8a9ab5; margin-bottom: 20px; }
 h2.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
-.outer { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 0; }
+.outer { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 0; }
 
 .phase { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #94a3b8; padding: 10px 0 6px; text-align: center; }
 
@@ -28,7 +28,7 @@ h2.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rec
 
 /* Registration options */
 .reg-label { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #94a3b8; text-align: center; margin-bottom: 6px; margin-top: 4px; }
-.reg-options { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin-bottom: 0; }
+.reg-options { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
 .reg-card { border-radius: 10px; padding: 10px 12px; border: 1px solid; cursor: pointer; transition: box-shadow 0.15s, transform 0.15s; position: relative; }
 .reg-card:hover { box-shadow: 0 3px 14px rgba(0,0,0,0.1); transform: translateY(-1px); }
 .rc-poc { background: #f8fbff; border-color: #bcd4f0; }
@@ -71,9 +71,7 @@ h2.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rec
 .badge { display: inline-block; font-size: 0.61rem; font-weight: 600; padding: 2px 7px; border-radius: 999px; margin-top: 5px; }
 .b-admin { background: #dbeafe; color: #1d4e8f; }
 .b-partner { background: #d1fae5; color: #065f46; }
-.b-warn { background: #fef3c7; color: #92400e; }
 .b-manual { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
-.b-auto { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
 .b-ml { background: #ede9fe; color: #5b21b6; }
 .b-green { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
 .c-hint { font-size: 0.6rem; color: #94a3b8; margin-top: 4px; }
@@ -85,176 +83,769 @@ h2.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rec
 .conn-line-none { background: #f1f5f9; }
 .conn-node { width: 22px; height: 22px; border-radius: 50%; border: 2px solid; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; flex-shrink: 0; }
 .cn-unlock { border-color: #059669; background: #f0fdf4; color: #059669; }
-.cn-auto { border-color: #2563eb; background: #eff6ff; color: #2563eb; }
 .cn-approve { border-color: #d97706; background: #fffbeb; color: #d97706; }
 .cn-none { border-color: #e2e8f0; background: #f8f9fb; color: #cbd5e1; }
 
-/* Detail */
-.detail { display: none; background: #f8f9fb; border: 1px solid #dde6ef; border-radius: 9px; padding: 12px 15px; font-size: 0.75rem; color: #4a6080; line-height: 1.6; margin-bottom: 5px; }
+/* ── RICH DETAIL PANELS ── */
+.detail {
+  display: none; background: #f8f9fb; border: 1px solid #dde6ef; border-radius: 10px;
+  padding: 16px 20px; margin-bottom: 6px; font-size: 0.77rem; color: #4a6080; line-height: 1.6;
+}
 .detail.open { display: block; }
-.d-title { font-weight: 700; color: #0d1f3c; font-size: 0.81rem; margin-bottom: 8px; }
-.d-row { display: flex; gap: 10px; margin-bottom: 4px; }
-.d-label { color: #8a9ab5; font-size: 0.69rem; min-width: 150px; padding-top: 1px; flex-shrink: 0; }
-.d-val { color: #1a2b4a; font-size: 0.72rem; line-height: 1.5; }
-.d-note { background: #fef9c3; border: 1px solid #fde68a; border-radius: 6px; padding: 5px 9px; margin-top: 7px; font-size: 0.7rem; color: #92400e; }
-.d-good { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 5px 9px; margin-top: 7px; font-size: 0.7rem; color: #065f46; }
-.close-x { float: right; cursor: pointer; color: #94a3b8; font-size: 0.7rem; }
+.close-x { float: right; cursor: pointer; color: #94a3b8; font-size: 0.7rem; margin-left: 8px; }
 .close-x:hover { color: #1a2b4a; }
+
+/* Nav path */
+.nav-path {
+  display: inline-flex; align-items: center; gap: 4px; background: #0d1f3c;
+  color: #e2e8f0; font-size: 0.67rem; font-weight: 600; padding: 4px 10px;
+  border-radius: 6px; margin-bottom: 12px; font-family: monospace; letter-spacing: 0.02em;
+}
+.nav-path span { color: #64748b; }
+
+/* Section header inside detail */
+.d-section {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: #94a3b8; margin: 14px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #e2e8f0;
+}
+.d-section:first-of-type { margin-top: 0; }
+
+/* Field rows */
+.field-row { display: flex; gap: 0; margin-bottom: 6px; }
+.field-name {
+  font-size: 0.71rem; font-weight: 600; color: #0d1f3c; min-width: 220px;
+  padding: 5px 10px 5px 0; flex-shrink: 0;
+}
+.field-body { flex: 1; }
+.field-value {
+  font-size: 0.71rem; color: #1a2b4a; padding: 5px 0;
+  border-left: 2px solid #e2e8f0; padding-left: 12px;
+}
+.fv-type { font-size: 0.63rem; color: #94a3b8; display: block; margin-top: 1px; }
+.fv-input {
+  display: inline-block; font-family: monospace; font-size: 0.71rem; background: #fff;
+  border: 1px solid #dde6ef; border-radius: 4px; padding: 2px 7px; color: #0d1f3c;
+}
+.fv-on { display: inline-flex; align-items: center; gap: 5px; color: #065f46; font-weight: 600; font-size: 0.7rem; }
+.fv-off { display: inline-flex; align-items: center; gap: 5px; color: #94a3b8; font-weight: 600; font-size: 0.7rem; }
+.toggle-on { width: 26px; height: 14px; background: #059669; border-radius: 999px; position: relative; flex-shrink: 0; }
+.toggle-on::after { content:''; position: absolute; right: 2px; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+.toggle-off { width: 26px; height: 14px; background: #94a3b8; border-radius: 999px; position: relative; flex-shrink: 0; }
+.toggle-off::after { content:''; position: absolute; left: 2px; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+.fv-blank { color: #94a3b8; font-style: italic; font-size: 0.7rem; }
+.fv-note { font-size: 0.68rem; color: #4a6080; margin-top: 2px; display: block; }
+
+/* Step list */
+.step-list { counter-reset: sl; margin: 0; padding: 0; list-style: none; }
+.step-list li { display: flex; gap: 10px; margin-bottom: 8px; align-items: flex-start; }
+.step-list li::before {
+  counter-increment: sl; content: counter(sl);
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 50%; background: #2563eb; color: #fff;
+  font-size: 0.62rem; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+}
+.step-list.green li::before { background: #059669; }
+
+/* Repeat block */
+.repeat-block {
+  background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+  padding: 8px 12px; margin: 10px 0; font-size: 0.71rem; color: #92400e;
+}
+.repeat-block strong { color: #78350f; }
+
+/* Note / tip */
+.tip {
+  background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px;
+  padding: 8px 12px; margin: 10px 0; font-size: 0.71rem; color: #065f46;
+}
+.warn {
+  background: #fef9c3; border: 1px solid #fde68a; border-radius: 8px;
+  padding: 8px 12px; margin: 10px 0; font-size: 0.71rem; color: #92400e;
+}
+
+/* Action button mockup */
+.btn-mock {
+  display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 4px 12px;
+  border-radius: 6px; background: #ef4444; color: #fff; margin: 8px 0 4px;
+}
+.btn-mock.blue { background: #2563eb; }
+.btn-mock.green { background: #059669; }
+
 .divider { height: 1px; background: #f1f5f9; margin: 8px 0; }
+.d-title { font-weight: 700; color: #0d1f3c; font-size: 0.85rem; margin-bottom: 10px; }
+
+/* Two-col field layout for wider panels */
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+
+/* Repeat tag */
+.repeat-tag { display: inline-block; background: #fef3c7; color: #92400e; font-size: 0.62rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
 </style>
 </head>
 <body>
 
-<h1>MeridianLink Partner Journey — Gravitee</h1>
-<div class="doc-meta">Click any card for details &nbsp;·&nbsp; ★ Recommended path highlighted in green</div>
+<h1>MeridianLink Partner Journey — Gravitee Admin Guide</h1>
+<div class="doc-meta">Field-by-field setup reference for the ML admin team &nbsp;·&nbsp; Click any card for full instructions &nbsp;·&nbsp; ★ Recommended path in green</div>
 
-<h2 class="sr-only">MeridianLink admin and partner flow with invite link as the recommended registration approach.</h2>
+<h2 class="sr-only">MeridianLink Gravitee setup guide with field-by-field admin instructions.</h2>
 <div class="outer">
 
-  <!-- ONE-TIME SETUP -->
-  <div class="phase">── One-time setup — ML Admin ──</div>
+  <!-- ═══════════════════════════════════════════
+       ONE-TIME SETUP
+  ═══════════════════════════════════════════ -->
+  <div class="phase">── One-time setup — ML Admin does this before any partner arrives ──</div>
   <div class="setup-strip">
+
     <div class="setup-card" onclick="tog('s1')">
       <div class="sc-num">1</div>
       <div class="sc-title">Create Consumer Groups</div>
       <div class="sc-sub">Lead Gen · Vehicle Protection · Settlement Services</div>
       <div class="sc-badge">Org → Groups</div>
-      <div class="sc-hint">click for details</div>
+      <div class="sc-hint">click for field-by-field guide</div>
     </div>
+
     <div class="setup-card" onclick="tog('s2')">
       <div class="sc-num">2</div>
       <div class="sc-title">Create &amp; configure APIs</div>
       <div class="sc-sub">Upload Loan Fragment · Synergic Framework</div>
       <div class="sc-badge">APIs → Create → Proxy</div>
-      <div class="sc-hint">click for details</div>
+      <div class="sc-hint">click for field-by-field guide</div>
     </div>
-    <div class="setup-card" onclick="tog('s3')">
+
+    <div class="setup-card" onclick="tog('s2b')">
       <div class="sc-num">3</div>
+      <div class="sc-title">Create API Documentation</div>
+      <div class="sc-sub">SOAP field guide or WSDL spec — per API</div>
+      <div class="sc-badge">APIs → [API] → Documentation</div>
+      <div class="sc-hint">click for field-by-field guide</div>
+    </div>
+
+    <div class="setup-card" onclick="tog('s3')">
+      <div class="sc-num">4</div>
       <div class="sc-title">Create Plans</div>
       <div class="sc-sub">Sandbox (auto) + Production (manual) on each API</div>
       <div class="sc-badge">API → Plans → Publish</div>
-      <div class="sc-hint">click for details</div>
+      <div class="sc-hint">click for field-by-field guide</div>
     </div>
+
     <div class="setup-card" onclick="tog('s4')">
-      <div class="sc-num">4</div>
+      <div class="sc-num">5</div>
       <div class="sc-title">Categories + visibility</div>
-      <div class="sc-sub">Core APIs → all · Synergic → VP + Settlement</div>
+      <div class="sc-sub">Core APIs → all groups · Synergic → VP + Settlement only</div>
       <div class="sc-badge">Portal → Categories</div>
-      <div class="sc-hint">click for details</div>
+      <div class="sc-hint">click for field-by-field guide</div>
     </div>
-    <div class="setup-card highlight" onclick="tog('s6')">
-      <div class="sc-num green">5</div>
-      <div class="sc-title">Create Application per partner + subscribe</div>
-      <div class="sc-sub">One app per company, pre-subscribed to their plan. Generate invite link per partner.</div>
-      <div class="sc-badge green">Per-partner · v4.12</div>
-      <div class="sc-hint">click for details ★</div>
-    </div>
-    <div class="setup-card" onclick="tog('s5')">
+
+    <div class="setup-card" onclick="tog('s4b')">
       <div class="sc-num">6</div>
+      <div class="sc-title">Create Portal Documentation</div>
+      <div class="sc-sub">Getting started guide · visible to all partners</div>
+      <div class="sc-badge">Settings → Portal → Documentation</div>
+      <div class="sc-hint">click for field-by-field guide</div>
+    </div>
+
+    <div class="setup-card highlight" onclick="tog('s5')">
+      <div class="sc-num green">7</div>
+      <div class="sc-title">Create Application per partner + subscribe</div>
+      <div class="sc-sub">One app per company, pre-subscribed. Generate invite link.</div>
+      <div class="sc-badge green">Per-partner · v4.12 ★</div>
+      <div class="sc-hint">click for field-by-field guide</div>
+    </div>
+
+    <div class="setup-card" onclick="tog('s6')">
+      <div class="sc-num">8</div>
       <div class="sc-title">Configure Portal</div>
-      <div class="sc-sub">Branding, homepage, registration</div>
+      <div class="sc-sub">Branding, homepage, registration settings</div>
       <div class="sc-badge">Settings → Portal</div>
-      <div class="sc-hint">click for details</div>
+      <div class="sc-hint">click for field-by-field guide</div>
+    </div>
+
+  </div>
+
+  <!-- ─── DETAIL: Step 1 — Consumer Groups ─── -->
+  <div class="detail" id="s1">
+    <span class="close-x" onclick="cls('s1',event)">✕ close</span>
+    <div class="d-title">Step 1 — Create Consumer Groups <span class="repeat-tag">Repeat ×3</span></div>
+    <div class="nav-path">Settings <span>›</span> User Management <span>›</span> Groups <span>›</span> + Add Group</div>
+
+    <div class="d-section">Group 1 of 3 — Lead Gen Partners</div>
+    <div class="field-row">
+      <div class="field-name">Name *</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">Lead Gen Partners</span><span class="fv-note">Exact match to ML partner type. This is what admins will see when assigning users.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Default API Role</div>
+      <div class="field-body"><div class="field-value"><span class="fv-blank">Leave blank</span><span class="fv-note">Members default to USER role — can browse and subscribe to APIs, cannot manage them.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Default Application Role</div>
+      <div class="field-body"><div class="field-value"><span class="fv-blank">Leave blank</span><span class="fv-note">Members can use Applications but not administer them.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Allow Group Admin to change default API role</div>
+      <div class="field-body"><div class="field-value"><span class="fv-on"><span class="toggle-on"></span>Leave ON</span><span class="fv-note">Low risk — ML controls who gets Group Admin status, so this won't be delegated to partners.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Allow Group Admin to change default application role</div>
+      <div class="field-body"><div class="field-value"><span class="fv-on"><span class="toggle-on"></span>Leave ON</span><span class="fv-note">Same reason as above.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Automatically add group to new APIs</div>
+      <div class="field-body"><div class="field-value"><span class="fv-off"><span class="toggle-off"></span>Keep OFF</span><span class="fv-note">⚠️ Critical: if ON, Lead Gen Partners would be auto-added to the Synergic Framework API when you create it in Step 2. This breaks your access control model.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Automatically add group to new applications</div>
+      <div class="field-body"><div class="field-value"><span class="fv-off"><span class="toggle-off"></span>Keep OFF</span><span class="fv-note">Each partner's Application should be private to their company, not visible to all group members.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Max Number Of Members</div>
+      <div class="field-body"><div class="field-value"><span class="fv-blank">Leave blank</span><span class="fv-note">No cap needed. Leave empty for unlimited.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Allow adding members via user search</div>
+      <div class="field-body"><div class="field-value"><span class="fv-on"><span class="toggle-on"></span>Turn ON</span><span class="fv-note">Required for the manual group assignment flow in the POC — lets admin search for a registered user and add them to this group.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Allow sending invitations to users via email</div>
+      <div class="field-body"><div class="field-value"><span class="fv-on"><span class="toggle-on"></span>Turn ON</span><span class="fv-note">Enables the invite-based onboarding flow. Group admin can email invitations to partner contacts.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Notify when new members are added to group</div>
+      <div class="field-body"><div class="field-value"><span class="fv-on"><span class="toggle-on"></span>Leave ON</span><span class="fv-note">ML admin team gets notified when a new partner joins this group. Good visibility.</span></div></div>
+    </div>
+
+    <div class="btn-mock">Create</div>
+
+    <div class="repeat-block">
+      <strong>Repeat for Group 2:</strong> Name = <code>Vehicle Protection Partners</code> — all other settings identical.<br>
+      <strong>Repeat for Group 3:</strong> Name = <code>Settlement Services Partners</code> — all other settings identical.
+    </div>
+
+    <div class="tip">
+      ✅ <strong>After you complete Step 2 (create APIs):</strong> come back to each group → click <strong>"Add Group To Existing APIs"</strong> button to associate the group with the relevant APIs. For Lead Gen Partners: Upload Loan Fragment only. For VP and Settlement: both APIs.
     </div>
   </div>
 
-  <div class="detail" id="s1">
-    <span class="close-x" onclick="cls('s1',event)">✕</span>
-    <div class="d-title">1 — Consumer Groups</div>
-    <div class="d-row"><div class="d-label">Where in console</div><div class="d-val">Organization → Groups</div></div>
-    <div class="d-row"><div class="d-label">Three groups</div><div class="d-val">Lead Gen Partners · Vehicle Protection · Settlement Services</div></div>
-    <div class="d-row"><div class="d-label">What they control</div><div class="d-val">Which API categories are visible to that partner type in the portal</div></div>
-  </div>
+  <!-- ─── DETAIL: Step 2 — Create APIs ─── -->
   <div class="detail" id="s2">
-    <span class="close-x" onclick="cls('s2',event)">✕</span>
-    <div class="d-title">2 — Create &amp; Configure APIs</div>
-    <div class="d-row"><div class="d-label">Upload Loan Fragment</div><div class="d-val">Proxy → ML Consumer SOAP URL · API key auth + rate limit · All 3 groups</div></div>
-    <div class="d-row"><div class="d-label">Synergic Framework</div><div class="d-val">Proxy → ML Synergic endpoint · Same policies · VP + Settlement only</div></div>
+    <span class="close-x" onclick="cls('s2',event)">✕ close</span>
+    <div class="d-title">Step 2 — Create &amp; Configure APIs <span class="repeat-tag">Repeat ×2</span></div>
+    <div class="nav-path">APIs <span>›</span> + Create API <span>›</span> Create a V4 API <span>›</span> Proxy Upstream URL</div>
+
+    <div class="d-section">API 1 of 2 — Upload Loan Fragment</div>
+    <div class="field-row">
+      <div class="field-name">Name *</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">Upload Loan Fragment</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Version *</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">1.0</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Description</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">SOAP proxy for MeridianLink partner loan submission. All partner types.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Context Path</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">/upload-loan-fragment</span><span class="fv-note">This becomes the gateway URL path partners use: <code>https://[gateway-host]/upload-loan-fragment</code></span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Backend / Target URL *</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">[ML's SOAP endpoint URL]</span><span class="fv-note">⚠️ Get the actual Sandbox endpoint URL from the ML team. Example format: <code>https://demo.consumer.meridianlink.com/uploadloanfragment.asmx</code></span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Security / Authentication</div>
+      <div class="field-body"><div class="field-value"><span class="fv-blank">Skip here — configured via Plan in Step 3</span><span class="fv-note">API Key authentication is set when creating the Sandbox and Production plans, not on the API itself.</span></div></div>
+    </div>
+
+    <div class="tip">✅ After creating, publish the API: go to API → scroll to top right → click <strong>Publish API</strong>. It won't appear in the portal catalog until published.</div>
+
+    <div class="d-section">API 2 of 2 — Synergic Framework</div>
+    <div class="field-row">
+      <div class="field-name">Name *</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">Synergic Framework</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Version *</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">1.0</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Description</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">Product attachment API for Vehicle Protection and Settlement Services partners.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Context Path</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">/synergic-framework</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Backend / Target URL *</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">[ML's Synergic Framework endpoint URL]</span><span class="fv-note">⚠️ Get from the ML team — separate endpoint from Upload Loan Fragment.</span></div></div>
+    </div>
+
+    <div class="warn">⚠️ <strong>Don't add Lead Gen Partners group to this API.</strong> When you go back to Step 1 groups after creating this API, only add Vehicle Protection Partners and Settlement Services Partners via "Add Group To Existing APIs."</div>
   </div>
+
+  <!-- ─── DETAIL: Step 3 — API Documentation ─── -->
+  <div class="detail" id="s2b">
+    <span class="close-x" onclick="cls('s2b',event)">✕ close</span>
+    <div class="d-title">Step 3 — Create API-specific Documentation <span class="repeat-tag">Do on each API</span></div>
+    <div class="nav-path">APIs <span>›</span> [API Name] <span>›</span> Documentation <span>›</span> + (New Page icon)</div>
+
+    <div class="tip">✅ API-level docs are access-controlled by group membership — partners can only see docs for APIs they have access to. Lead Gen Partners won't see Synergic Framework documentation because they can't see that API.</div>
+
+    <div class="d-section">Page type — choose one of these icons from the toolbar</div>
+    <div class="field-row">
+      <div class="field-name">📄 Markdown page</div>
+      <div class="field-body"><div class="field-value"><strong>Use for: SOAP field guide, integration notes, sample requests/responses, error codes</strong><span class="fv-note">Type or paste markdown content directly in the editor. Best for human-readable reference documentation.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">📋 WSDL / Swagger / OAS file</div>
+      <div class="field-body"><div class="field-value">Use the file icon → Import from file → upload <span class="fv-input">.wsdl</span> or <span class="fv-input">.yaml</span> / <span class="fv-input">.json</span> spec<span class="fv-note">Gravitee renders OAS specs as interactive API explorer. WSDL renders as a downloadable file reference.</span></div></div>
+    </div>
+
+    <div class="d-section">Form fields (same for both APIs)</div>
+    <div class="field-row">
+      <div class="field-name">Name *</div>
+      <div class="field-body"><div class="field-value">
+        For Upload Loan Fragment: <span class="fv-input">Integration Guide</span><br>
+        For Synergic Framework: <span class="fv-input">Integration Guide</span><br>
+        Or if uploading spec: <span class="fv-input">WSDL Specification</span>
+        <span class="fv-note">This becomes the page title in the portal sidebar nav under this API's documentation tab.</span>
+      </div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Set as homepage</div>
+      <div class="field-body"><div class="field-value"><span class="fv-on"><span class="toggle-on"></span>Check this</span> if it's the only doc page for this API<span class="fv-note">Makes it the landing page when a partner clicks into this API's Documentation tab.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Publish this page</div>
+      <div class="field-body"><div class="field-value"><span class="fv-on"><span class="toggle-on"></span>Check this</span><span class="fv-note">⚠️ Required — draft pages are invisible in the portal. Always publish before telling partners to look.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Make private (Deny access to anonymous user)</div>
+      <div class="field-body"><div class="field-value"><span class="fv-off"><span class="toggle-off"></span>Leave unchecked</span><span class="fv-note">Any authenticated partner (already logged in and in the right group) can see this. Leaving unchecked is correct — access is already controlled by the API's group membership.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">How to get the content</div>
+      <div class="field-body"><div class="field-value">
+        Writing a guide → <span class="fv-input">Fill the content inline</span><br>
+        Uploading a WSDL/spec file → <span class="fv-input">Import from file</span> → Choose File
+        <span class="fv-note">External source (GitLab, Bitbucket) is useful if ML stores documentation in a repo and wants it to auto-sync — advanced setup, skip for POC.</span>
+      </div></div>
+    </div>
+
+    <div class="d-section">Suggested content for Upload Loan Fragment Integration Guide</div>
+    <div class="field-row">
+      <div class="field-name">Paste this into the editor</div>
+      <div class="field-body"><div class="field-value">
+        <pre style="background:#f1f5f9;border-radius:6px;padding:10px;font-size:0.67rem;line-height:1.6;overflow-x:auto;white-space:pre-wrap;"># Upload Loan Fragment — Integration Guide
+
+## Endpoint
+`POST https://[gateway-host]/upload-loan-fragment`
+
+## Authentication
+Include your API key in every request header:
+```
+X-Gravitee-Api-Key: [your-key-from-portal]
+```
+Find your key in Applications → [Your App] → Subscriptions.
+
+## Request Format
+Content-Type: `text/xml` or `application/soap+xml`
+
+Include your MeridianLink credentials inside the SOAP body:
+```xml
+&lt;up:APIUserID&gt;[ML-issued user ID]&lt;/up:APIUserID&gt;
+&lt;up:Password&gt;[ML-issued password]&lt;/up:Password&gt;
+```
+
+## Key Fields
+| Field | Required | Description |
+|---|---|---|
+| APIUserID | Yes | Issued by MeridianLink ops team |
+| Password | Yes | Issued by MeridianLink ops team |
+| [Additional fields] | | Contact your ML partner manager |
+
+## Support
+Contact your MeridianLink partner manager for credential provisioning and field-level questions.</pre>
+      </div></div>
+    </div>
+    <div class="btn-mock green">Save</div>
+    <div class="tip">✅ Repeat for Synergic Framework — same form, different content. Ask the ML team for the Synergic Framework field spec to paste in.</div>
+  </div>
+
+  <!-- ─── DETAIL: Step 4 — Plans ─── -->
   <div class="detail" id="s3">
-    <span class="close-x" onclick="cls('s3',event)">✕</span>
-    <div class="d-title">3 — Plans</div>
-    <div class="d-row"><div class="d-label">Sandbox</div><div class="d-val">Auto-approved · Lower rate limits · ML test backend</div></div>
-    <div class="d-row"><div class="d-label">Production</div><div class="d-val">Manual approval · ML prod backend</div></div>
-    <div class="d-row"><div class="d-label">Both APIs need both plans</div><div class="d-val">Upload Loan Fragment + Synergic Framework each get Sandbox + Production</div></div>
+    <span class="close-x" onclick="cls('s3',event)">✕ close</span>
+    <div class="d-title">Step 4 — Create Plans <span class="repeat-tag">Do on each API</span></div>
+    <div class="nav-path">APIs <span>›</span> [API Name] <span>›</span> Plans <span>›</span> + Add Plan <span>›</span> API Key</div>
+
+    <div class="warn">⚠️ Do this for <strong>both</strong> Upload Loan Fragment and Synergic Framework. Each API needs a Sandbox plan and a Production plan — 4 plans total.</div>
+
+    <div class="d-section">Plan 1 — Sandbox (create on each API)</div>
+    <div class="field-row">
+      <div class="field-name">Name *</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">Sandbox</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Description</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">Test environment access. Auto-approved. Rate limited.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Security Type</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">API Key</span><span class="fv-note">Partners will include their API key in the <code>X-Gravitee-Api-Key</code> HTTP header.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Auto validate subscription</div>
+      <div class="field-body"><div class="field-value"><span class="fv-on"><span class="toggle-on"></span>Turn ON</span><span class="fv-note">Partner subscribes → API key issued immediately. No ML admin action needed.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Rate Limit</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">100 requests / 1 minute</span><span class="fv-note">Adjust to ML's preference. Lower for sandbox to prevent abuse.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Characteristics / Tags</div>
+      <div class="field-body"><div class="field-value"><span class="fv-blank">Leave blank</span></div></div>
+    </div>
+    <div class="btn-mock green">Create → then click Publish</div>
+    <div class="tip">After creating the plan, click <strong>Publish</strong> on the plan row. A plan in Draft state is invisible to partners in the portal.</div>
+
+    <div class="d-section">Plan 2 — Production (create on each API)</div>
+    <div class="field-row">
+      <div class="field-name">Name *</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">Production</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Description</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">Live environment access. Requires MeridianLink team approval.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Security Type</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">API Key</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Auto validate subscription</div>
+      <div class="field-body"><div class="field-value"><span class="fv-off"><span class="toggle-off"></span>Leave OFF</span><span class="fv-note">Partner subscribes → ML team gets notified → must manually approve before Production key is issued. This is the control gate.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Rate Limit</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">1000 requests / 1 minute</span><span class="fv-note">Or ML's preferred production limit.</span></div></div>
+    </div>
+    <div class="btn-mock green">Create → then click Publish</div>
   </div>
+
+  <!-- ─── DETAIL: Step 4 — Categories ─── -->
   <div class="detail" id="s4">
-    <span class="close-x" onclick="cls('s4',event)">✕</span>
-    <div class="d-title">4 — Categories + Group Visibility</div>
-    <div class="d-row"><div class="d-label">Core APIs category</div><div class="d-val">Upload Loan Fragment — visible to all 3 groups</div></div>
-    <div class="d-row"><div class="d-label">Synergic Framework category</div><div class="d-val">VP + Settlement groups only. Lead Gen group cannot see it at all.</div></div>
+    <span class="close-x" onclick="cls('s4',event)">✕ close</span>
+    <div class="d-title">Step 4 — Create Categories + Set Group Visibility</div>
+    <div class="nav-path">Settings <span>›</span> Portal <span>›</span> Categories <span>›</span> + New Category</div>
+
+    <div class="d-section">Category 1 — Core APIs</div>
+    <div class="field-row">
+      <div class="field-name">Name *</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">Core APIs</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Description</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">Loan submission APIs available to all MeridianLink partner types.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Page (featured API)</div>
+      <div class="field-body"><div class="field-value"><span class="fv-blank">Leave blank or select Upload Loan Fragment</span></div></div>
+    </div>
+    <div class="btn-mock green">Save</div>
+    <div class="tip">After saving: go to <strong>APIs → Upload Loan Fragment → Portal → Categories</strong> → select "Core APIs" to assign the API to this category.</div>
+
+    <div class="d-section">Category 2 — Synergic Framework</div>
+    <div class="field-row">
+      <div class="field-name">Name *</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">Synergic Framework</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Description</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">Product attachment APIs for Vehicle Protection and Settlement Services partners only.</span></div></div>
+    </div>
+    <div class="btn-mock green">Save</div>
+    <div class="tip">After saving: go to <strong>APIs → Synergic Framework → Portal → Categories</strong> → select "Synergic Framework."</div>
+
+    <div class="d-section">Group Visibility — who sees which category</div>
+    <div class="field-row">
+      <div class="field-name">Upload Loan Fragment → Groups</div>
+      <div class="field-body"><div class="field-value">Add: <span class="fv-input">Lead Gen Partners</span> <span class="fv-input">Vehicle Protection Partners</span> <span class="fv-input">Settlement Services Partners</span><span class="fv-note">Navigate: APIs → Upload Loan Fragment → Portal → scroll to Groups section → add all three groups.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Synergic Framework → Groups</div>
+      <div class="field-body"><div class="field-value">Add: <span class="fv-input">Vehicle Protection Partners</span> <span class="fv-input">Settlement Services Partners</span> only<span class="fv-note">⚠️ Do NOT add Lead Gen Partners. Lead Gen partners should not see this API in the portal at all.</span></div></div>
+    </div>
+    <div class="warn">⚠️ If Lead Gen Partners is accidentally added to the Synergic Framework API, they will see it in the catalog and be able to subscribe. Remove it immediately if this happens.</div>
   </div>
-  <div class="detail" id="s6">
-    <span class="close-x" onclick="cls('s6',event)">✕</span>
-    <div class="d-title">5 ★ — Create Application per partner + generate invite link (v4.12)</div>
-    <div class="d-row"><div class="d-label">Why per-partner, not per-group</div><div class="d-val">Each company gets their own Application so ML has per-partner analytics, individual key revocation, and a proper audit trail. Shared group credentials would make this impossible.</div></div>
-    <div class="d-row"><div class="d-label">What admin creates</div><div class="d-val">One Application per partner company (e.g. "Acme GAP – Vehicle Protection"). Assigns it to the VP Consumer Group.</div></div>
-    <div class="d-row"><div class="d-label">Pre-subscribe the Application</div><div class="d-val">Admin subscribes the Application to the Sandbox plan — auto-approved immediately. Optionally pre-approves Production too if the partner is already contracted.</div></div>
-    <div class="d-row"><div class="d-label">Generate invite link</div><div class="d-val">Application owner generates an invite link (v4.12 feature). Sends it to the partner's technical contact by email.</div></div>
-    <div class="d-row"><div class="d-label">What happens when partner clicks it</div><div class="d-val">Partner signs up (or logs in if SSO). They are automatically added to the Application AND its Consumer Group in one step. Their API key is already waiting for them.</div></div>
-    <div class="d-row"><div class="d-label">Version requirement</div><div class="d-val">Requires Gravitee v4.12 (mid-June release). Confirm ML's cloud instance version.</div></div>
-    <div class="d-good">✅ This gives ML per-partner control + frictionless partner experience. No self-service Application creation. No manual group assignment. Partner clicks link → credentials ready.</div>
+
+  <!-- ─── DETAIL: Step 6 — Portal Documentation ─── -->
+  <div class="detail" id="s4b">
+    <span class="close-x" onclick="cls('s4b',event)">✕ close</span>
+    <div class="d-title">Step 6 — Create Portal Documentation (Getting Started Guide)</div>
+    <div class="nav-path">Settings <span>›</span> Portal <span>›</span> Documentation <span>›</span> + (New Page icon)</div>
+
+    <div class="tip">✅ This documentation is shared across all partners — no group filtering. Use it for universal onboarding content. Partner-type-specific technical docs belong at the API level (Step 3).</div>
+
+    <div class="d-section">Form fields — New Page</div>
+    <div class="field-row">
+      <div class="field-name">Name *</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">Getting Started</span><span class="fv-note">This becomes the page title and sidebar nav label in the partner portal's Documentation section.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Set as homepage</div>
+      <div class="field-body"><div class="field-value"><span class="fv-off"><span class="toggle-off"></span>Leave unchecked</span><span class="fv-note">The portal homepage is set separately in Settings → Portal → Settings → Homepage. This is the documentation section homepage, not the portal landing page — leave unchecked unless you want this page as the default when partners click the Documentation nav tab.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Publish this page</div>
+      <div class="field-body"><div class="field-value"><span class="fv-on"><span class="toggle-on"></span>Check this</span><span class="fv-note">⚠️ Must publish or the page is invisible to partners.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Make private (Deny access to anonymous user)</div>
+      <div class="field-body"><div class="field-value"><span class="fv-off"><span class="toggle-off"></span>Leave unchecked</span><span class="fv-note">Authenticated partners (any group) can read this. Correct — this is general onboarding content for all partner types.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">How to get the content</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">Fill the content inline</span><span class="fv-note">Select this option, then type or paste markdown into the editor below. No file upload needed for a guide.</span></div></div>
+    </div>
+
+    <div class="d-section">Content to paste into the editor</div>
+    <div class="field-row">
+      <div class="field-name">Type your documentation here</div>
+      <div class="field-body"><div class="field-value">
+        <pre style="background:#f1f5f9;border-radius:6px;padding:10px;font-size:0.67rem;line-height:1.6;overflow-x:auto;white-space:pre-wrap;"># Getting Started with the MeridianLink Partner Portal
+
+Welcome to the MeridianLink Partner Integration Portal. This guide walks you through everything you need to make your first API call.
+
+---
+
+## Step 1 — Access your Application
+
+After registering via your invite link, go to **Applications** in the top navigation. You'll see an Application that MeridianLink has already created for your company.
+
+Click into it to view your credentials and subscription status.
+
+---
+
+## Step 2 — Get your API Key
+
+In your Application, click the **Subscriptions** tab.
+
+You'll see an active Sandbox subscription with your API key. Copy this key — you'll include it in every API request.
+
+---
+
+## Step 3 — Make your first API call
+
+**Endpoint:** `POST https://[gateway-host]/[api-path]`
+
+**Required header:**
+```
+X-Gravitee-Api-Key: [your-key]
+```
+
+**Content-Type:** `text/xml`
+
+Your MeridianLink credentials (APIUserID + Password) go inside the SOAP body. These are provisioned separately by the MeridianLink team.
+
+See the **Documentation** tab on each API for field-by-field integration guides.
+
+---
+
+## Step 4 — Request Production access
+
+Once you've validated your integration in Sandbox, go to your Application → Subscriptions → **+ Add Subscription** → select the Production plan.
+
+Your request will be reviewed by the MeridianLink team. You'll receive an email when your Production credentials are ready.
+
+---
+
+## Need help?
+
+Contact your MeridianLink partner manager or email [partner-support@meridianlink.com].</pre>
+      </div></div>
+    </div>
+    <div class="btn-mock green">Save</div>
+
+    <div class="d-section">Optional — create a folder structure for multiple pages</div>
+    <div class="field-row">
+      <div class="field-name">📁 Folder icon</div>
+      <div class="field-body"><div class="field-value">Click the folder icon in the + toolbar to create a folder before adding pages<span class="fv-note">Useful if you want to organize: Getting Started, API Reference, FAQ, Release Notes as separate sections. For POC, a single Getting Started page is enough.</span></div></div>
+    </div>
   </div>
+
+  <!-- ─── DETAIL: Step 7 — Application per partner + invite ─── -->
   <div class="detail" id="s5">
-    <span class="close-x" onclick="cls('s5',event)">✕</span>
-    <div class="d-title">6 — Developer Portal Configuration</div>
-    <div class="d-row"><div class="d-label">Homepage</div><div class="d-val">ML-branded HTML with partner-type tiles + getting started flow</div></div>
-    <div class="d-row"><div class="d-label">Registration mode</div><div class="d-val">With invite link approach, open self-registration can be disabled — only partners with an invite link can create an account</div></div>
-    <div class="d-row"><div class="d-label">Portal URL</div><div class="d-val">org-meridian-link.us.5beee3.portal.gravitee.io</div></div>
+    <span class="close-x" onclick="cls('s5',event)">✕ close</span>
+    <div class="d-title">Step 7 ★ — Create Application per partner, subscribe &amp; send invite <span class="repeat-tag">Repeat per partner company</span></div>
+    <div class="nav-path">Applications <span>›</span> + Create Application</div>
+
+    <div class="tip">✅ Do this once per partner company. One Application = one partner company = one set of credentials. This is what gives ML per-partner analytics and individual revocation.</div>
+
+    <div class="d-section">Part A — Create the Application</div>
+    <div class="field-row">
+      <div class="field-name">Name *</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">[Company Name] – [Partner Type]</span><span class="fv-note">Examples: <code>Acme GAP Inc. – Vehicle Protection</code> &nbsp;|&nbsp; <code>FirstLead Corp – Lead Gen</code> &nbsp;|&nbsp; <code>TitleCo – Settlement Services</code></span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Description</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">Integration account for [Company Name]. [Partner Type] partner.</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Type</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">Simple</span><span class="fv-note">Use Simple for API key authentication. OAuth/JWT types are for more advanced auth flows.</span></div></div>
+    </div>
+    <div class="btn-mock green">Create</div>
+
+    <div class="d-section">Part B — Subscribe to Plans</div>
+    <div class="nav-path">Applications <span>›</span> [Partner App] <span>›</span> Subscriptions <span>›</span> + Add Subscription</div>
+    <ol class="step-list green">
+      <li>Select <strong>API:</strong> Upload Loan Fragment</li>
+      <li>Select <strong>Plan:</strong> Sandbox</li>
+      <li>Click <strong>Create</strong> — subscription is auto-approved, API key generated immediately</li>
+      <li>If this is a <strong>Vehicle Protection</strong> or <strong>Settlement Services</strong> partner: repeat and add Synergic Framework → Sandbox as well</li>
+      <li>If partner is already contracted and ready for Production: also subscribe to the Production plan — then go approve it manually in APIs → [API] → Plans → Production → Subscriptions</li>
+    </ol>
+
+    <div class="d-section">Part C — Generate invite link &amp; send to partner (v4.12)</div>
+    <div class="nav-path">Applications <span>›</span> [Partner App] <span>›</span> Members <span>›</span> Invitations tab</div>
+    <ol class="step-list green">
+      <li>Click <strong>Invitations</strong> sub-tab</li>
+      <li>Click <strong>+ Invite Member</strong> (or "Generate Link" depending on UI version)</li>
+      <li>Copy the invite link</li>
+      <li>Email it to the partner's technical contact with this context:<br>
+        <em>"Click this link to register on the MeridianLink Partner Portal. Your sandbox credentials will be ready immediately once you sign up."</em></li>
+    </ol>
+
+    <div class="warn">⚠️ Requires Gravitee v4.12 (mid-June 2025 release). If the Invitations tab doesn't appear in Applications → Members, the instance may not be on v4.12 yet. Fall back to Option A (self-registration + manual group assignment) for the POC.</div>
+  </div>
+
+  <!-- ─── DETAIL: Step 6 — Configure Portal ─── -->
+  <div class="detail" id="s6">
+    <span class="close-x" onclick="cls('s6',event)">✕ close</span>
+    <div class="d-title">Step 8 — Configure Developer Portal</div>
+
+    <div class="d-section">Homepage</div>
+    <div class="nav-path">Settings <span>›</span> Portal <span>›</span> Homepage</div>
+    <div class="field-row">
+      <div class="field-name">Homepage editor</div>
+      <div class="field-body"><div class="field-value">Paste the full contents of <span class="fv-input">portal_homepage_FINAL.md</span><span class="fv-note">This is the ML-branded HTML with partner-type tiles, status bar, and getting started guide. Paste the raw HTML directly — no markdown code fences.</span></div></div>
+    </div>
+    <div class="btn-mock green">Save</div>
+
+    <div class="d-section">Branding / Theme</div>
+    <div class="nav-path">Settings <span>›</span> Portal <span>›</span> Theme</div>
+    <div class="field-row">
+      <div class="field-name">Logo</div>
+      <div class="field-body"><div class="field-value">Upload MeridianLink logo file (PNG, transparent background preferred)</div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Primary color</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">#0d1f3c</span><span class="fv-note">MeridianLink navy</span></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Secondary / accent color</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">#3ab07a</span><span class="fv-note">MeridianLink teal/green</span></div></div>
+    </div>
+    <div class="btn-mock green">Save &amp; Publish Theme</div>
+
+    <div class="d-section">Registration Settings</div>
+    <div class="nav-path">Settings <span>›</span> Portal <span>›</span> Settings</div>
+    <div class="field-row">
+      <div class="field-name">Allow user registration</div>
+      <div class="field-body"><div class="field-value">
+        <strong>POC (Option A):</strong> <span class="fv-on"><span class="toggle-on"></span>ON</span> — open self-registration<br>
+        <strong>Production (Option B):</strong> <span class="fv-off"><span class="toggle-off"></span>OFF</span> — disable open sign-up; access only via invite link<span class="fv-note">With invite link flow, you don't want random people registering. Only partners with an ML-issued invite link can create an account.</span>
+      </div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Portal URL</div>
+      <div class="field-body"><div class="field-value"><span class="fv-input">org-meridian-link.us.5beee3.portal.gravitee.io</span><span class="fv-note">Share this URL with partners. This is what goes in the onboarding email.</span></div></div>
+    </div>
   </div>
 
   <div class="divider"></div>
 
-  <!-- REGISTRATION OPTIONS -->
+  <!-- ═══════════════════════════════════════════
+       REGISTRATION OPTIONS
+  ═══════════════════════════════════════════ -->
   <div class="reg-label">── How does a partner get portal access? ──</div>
   <div class="reg-options">
     <div class="reg-card rc-poc" onclick="tog('r1')">
       <div class="rc-tag rt-poc">Option A · POC fallback</div>
       <div class="rc-title">Self-registration</div>
-      <div class="rc-sub">Partner goes to portal URL and signs up. Anyone can register. ML admin manually assigns group. No Application pre-created.</div>
+      <div class="rc-sub">Partner goes to portal URL, signs up. ML admin manually assigns to group.</div>
       <div class="rc-hint">click for details</div>
     </div>
     <div class="reg-card rc-rec" onclick="tog('r2')" style="position:relative;">
       <div class="rec-star">★ Recommended</div>
       <div class="rc-tag rt-rec">Option B · v4.12</div>
       <div class="rc-title">Invite Link</div>
-      <div class="rc-sub">ML creates Application per partner, pre-subscribes it, generates invite link. Partner clicks → signs up → instantly in Application + Group with credentials ready.</div>
+      <div class="rc-sub">ML creates Application per partner, pre-subscribes, sends invite link. Partner clicks → instant access.</div>
       <div class="rc-hint">click for details</div>
     </div>
     <div class="reg-card rc-sso" onclick="tog('r3')">
       <div class="rc-tag rt-sso">Option C · Long-term</div>
       <div class="rc-title">SSO via FusionAuth</div>
-      <div class="rc-sub">Partner logs in with ML platform credentials. JWT partner_type claim auto-assigns group. Combine with invite link for Application assignment.</div>
+      <div class="rc-sub">Partner logs in with ML credentials. JWT claim auto-assigns group. Combine with invite link.</div>
       <div class="rc-hint">click for details</div>
     </div>
   </div>
 
   <div class="detail" id="r1">
-    <span class="close-x" onclick="cls('r1',event)">✕</span>
+    <span class="close-x" onclick="cls('r1',event)">✕ close</span>
     <div class="d-title">Option A — Self-registration (POC fallback)</div>
-    <div class="d-row"><div class="d-label">How it works</div><div class="d-val">Partner goes to portal URL → Sign Up → email + password → account created → waits for admin to assign group</div></div>
-    <div class="d-row"><div class="d-label">Partner then does</div><div class="d-val">Creates their own Application → subscribes to Sandbox plan → gets API key</div></div>
-    <div class="d-row"><div class="d-label">Pro</div><div class="d-val">Zero admin setup per partner — works today with no v4.12 requirement</div></div>
-    <div class="d-row"><div class="d-label">Con</div><div class="d-val">Anyone can register. Manual group assignment. Partner must self-serve through Application creation + subscription.</div></div>
-    <div class="d-note">Use for the POC demo. Position as "this is today; here's what production looks like" when showing Option B.</div>
+    <div class="nav-path">Partner goes to portal URL <span>›</span> clicks Sign Up</div>
+    <div class="d-section">What the partner fills in</div>
+    <div class="field-row"><div class="field-name">First Name *</div><div class="field-body"><div class="field-value">Partner contact's first name</div></div></div>
+    <div class="field-row"><div class="field-name">Last Name *</div><div class="field-body"><div class="field-value">Partner contact's last name</div></div></div>
+    <div class="field-row"><div class="field-name">Email *</div><div class="field-body"><div class="field-value">Work email — this becomes their login</div></div></div>
+    <div class="field-row"><div class="field-name">Password *</div><div class="field-body"><div class="field-value">They set their own</div></div></div>
+    <div class="d-section">What ML admin does after</div>
+    <ol class="step-list">
+      <li>Get notified of new registration (email or check console)</li>
+      <li>Go to <strong>Settings → User Management → Users</strong> → find the new user</li>
+      <li>Click on the user → scroll to <strong>Groups</strong> section → assign to correct Consumer Group</li>
+      <li>Partner can now see their filtered API catalog and subscribe to plans</li>
+    </ol>
+    <div class="warn">⚠️ Until the group is assigned, partner sees a nearly empty portal. They can't subscribe to anything.</div>
   </div>
+
   <div class="detail" id="r2">
-    <span class="close-x" onclick="cls('r2',event)">✕</span>
+    <span class="close-x" onclick="cls('r2',event)">✕ close</span>
     <div class="d-title">Option B ★ — Invite Link (v4.12) — Recommended</div>
-    <div class="d-row"><div class="d-label">ML admin does upfront</div><div class="d-val">Creates Application for "Acme GAP Inc." → assigns to VP Consumer Group → subscribes to Sandbox plan → generates invite link → emails to partner's technical contact</div></div>
-    <div class="d-row"><div class="d-label">Partner does</div><div class="d-val">Clicks invite link → signs up (or logs in) → automatically added to Application + VP Consumer Group → API key is already there</div></div>
-    <div class="d-row"><div class="d-label">What "already there" means</div><div class="d-val">Partner opens their Application in the portal, sees the Sandbox subscription is Active, copies the API key, starts making calls. No subscribe step required.</div></div>
-    <div class="d-row"><div class="d-label">Per-partner traceability</div><div class="d-val">Each partner has their own Application → their own key → their own call analytics in Gravitee. ML can revoke one partner without touching others.</div></div>
-    <div class="d-row"><div class="d-label">Version check needed</div><div class="d-val">Requires Gravitee v4.12. Confirm ML's Gravitee Cloud instance is on this version before committing to this approach.</div></div>
-    <div class="d-good">✅ Per-partner control + zero friction for partner + ML drives the onboarding. This is the right model for a B2B partner program.</div>
+    <div class="d-section">Admin side (done in Step 5)</div>
+    <ol class="step-list green">
+      <li>Create Application for the partner company (Step 5A)</li>
+      <li>Subscribe Application to the right Sandbox plan (Step 5B)</li>
+      <li>Generate invite link from Applications → [Partner App] → Members → Invitations</li>
+      <li>Email invite link to partner's technical contact</li>
+    </ol>
+    <div class="d-section">What the partner does</div>
+    <ol class="step-list">
+      <li>Click invite link in email → lands on Gravitee Developer Portal</li>
+      <li>Fill in: First Name, Last Name, Email, Password → click Register</li>
+      <li>Automatically added to their Application AND the correct Consumer Group</li>
+      <li>Open <strong>Applications</strong> in the portal → see their Application → go to <strong>Subscriptions</strong> tab</li>
+      <li>Copy their API key — it's already there, already active</li>
+      <li>Use the key in the <code>X-Gravitee-Api-Key</code> HTTP header for all API calls</li>
+    </ol>
+    <div class="tip">✅ Partner goes from receiving an email to making their first API call without any ML admin intervention after the invite is sent.</div>
   </div>
+
   <div class="detail" id="r3">
-    <span class="close-x" onclick="cls('r3',event)">✕</span>
-    <div class="d-title">Option C — SSO via FusionAuth (long-term)</div>
-    <div class="d-row"><div class="d-label">How it works</div><div class="d-val">Portal shows "Sign in with MeridianLink" → FusionAuth login → JWT with partner_type claim → Gravitee maps claim to Consumer Group automatically</div></div>
-    <div class="d-row"><div class="d-label">Combined with Option B</div><div class="d-val">Best of both: SSO handles identity + group mapping; invite link handles Application assignment. Partner clicks invite link → SSO login → lands in their pre-built Application with credentials.</div></div>
-    <div class="d-row"><div class="d-label">Key question for ML</div><div class="d-val">Do partners already have FusionAuth accounts? Or is the portal their first touchpoint with ML's identity system?</div></div>
-    <div class="d-row"><div class="d-label">What ML needs to add</div><div class="d-val">partner_type custom claim in FusionAuth when provisioning each partner. One-time config per partner in FusionAuth — not in Gravitee.</div></div>
+    <span class="close-x" onclick="cls('r3',event)">✕ close</span>
+    <div class="d-title">Option C — SSO via FusionAuth (long-term target)</div>
+    <div class="d-section">What ML needs to configure in FusionAuth</div>
+    <div class="field-row"><div class="field-name">Custom JWT claim per partner</div><div class="field-body"><div class="field-value"><span class="fv-input">partner_type</span> = <span class="fv-input">lead_gen</span> | <span class="fv-input">vehicle_protection</span> | <span class="fv-input">settlement_services</span><span class="fv-note">ML's FusionAuth admin sets this claim on each partner's account when provisioning them.</span></div></div></div>
+    <div class="d-section">What ML configures in Gravitee</div>
+    <div class="nav-path">Organization <span>›</span> Identity Providers <span>›</span> + Add Identity Provider <span>›</span> OIDC</div>
+    <div class="field-row"><div class="field-name">Type</div><div class="field-body"><div class="field-value"><span class="fv-input">OpenID Connect (OIDC)</span></div></div></div>
+    <div class="field-row"><div class="field-name">Client ID / Secret</div><div class="field-body"><div class="field-value">From FusionAuth application config</div></div></div>
+    <div class="field-row"><div class="field-name">Group mapping condition 1</div><div class="field-body"><div class="field-value"><code>{#jsonPath(#profile, '$.partner_type') == 'lead_gen'}</code> → Lead Gen Partners group</div></div></div>
+    <div class="field-row"><div class="field-name">Group mapping condition 2</div><div class="field-body"><div class="field-value"><code>{#jsonPath(#profile, '$.partner_type') == 'vehicle_protection'}</code> → Vehicle Protection Partners group</div></div></div>
+    <div class="field-row"><div class="field-name">Group mapping condition 3</div><div class="field-body"><div class="field-value"><code>{#jsonPath(#profile, '$.partner_type') == 'settlement_services'}</code> → Settlement Services Partners group</div></div></div>
+    <div class="warn">⚠️ Key question for Liliana: Do partners already have FusionAuth accounts when they reach the portal? Or is this their first ML identity touchpoint? Answer determines whether SSO is "use existing creds" or "get provisioned first."</div>
   </div>
 
   <!-- CONVERGE -->
@@ -266,7 +857,9 @@ h2.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rec
 
   <div class="divider"></div>
 
-  <!-- ONGOING FLOW -->
+  <!-- ═══════════════════════════════════════════
+       ONGOING PARTNER JOURNEY
+  ═══════════════════════════════════════════ -->
   <div class="phase">── Partner journey (using recommended Option B — invite link) ──</div>
   <div class="col-heads">
     <div class="col-head ch-admin">🛠 ML Admin — APIM Console</div>
@@ -274,6 +867,7 @@ h2.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rec
     <div class="col-head ch-partner">🤝 Partner — Developer Portal</div>
   </div>
 
+  <!-- ROW 1 -->
   <div class="flow-row">
     <div class="blank"><div class="blank-text">Admin already sent<br/>invite link (setup step 5)</div></div>
     <div class="conn">
@@ -283,20 +877,32 @@ h2.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rec
     </div>
     <div class="card partner-card" onclick="tog('dA')">
       <div class="c-title"><span class="step-pill" style="background:#2563eb">1</span>Partner clicks invite link → signs up</div>
-      <div class="c-sub">One click to register. Automatically placed in their Consumer Group and Application. API key is already waiting.</div>
-      <span class="badge b-green">Auto: Group + Application assigned</span>
-      <div class="c-hint">click for details</div>
+      <div class="c-sub">One click. Auto-assigned to Application + Consumer Group. API key is already waiting.</div>
+      <span class="badge b-green">Group + Application assigned automatically</span>
+      <div class="c-hint">click for field-by-field guide</div>
     </div>
   </div>
   <div class="detail" id="dA">
-    <span class="close-x" onclick="cls('dA',event)">✕</span>
-    <div class="d-title">Step 1 — Partner lands in the portal</div>
-    <div class="d-row"><div class="d-label">What happens on click</div><div class="d-val">Partner clicks ML's invite link → portal sign-up page (or SSO if FusionAuth wired) → account created → automatically added to Application + Consumer Group</div></div>
-    <div class="d-row"><div class="d-label">What partner sees immediately</div><div class="d-val">Their Application dashboard showing an active Sandbox subscription and an API key. Filtered catalog showing only their partner type's APIs.</div></div>
-    <div class="d-row"><div class="d-label">Steps the partner skips</div><div class="d-val">No "create Application" step. No "subscribe to plan" step. Both were done by ML admin upfront.</div></div>
-    <div class="d-row"><div class="d-label">Still needs from ML</div><div class="d-val">ML separately provisions the APIUserID + Password (SOAP body credentials) for the sandbox lender account. That's ML's backend auth — separate from Gravitee.</div></div>
+    <span class="close-x" onclick="cls('dA',event)">✕ close</span>
+    <div class="d-title">Step 1 — Partner signs up via invite link</div>
+    <div class="d-section">Partner registration form (they fill this in)</div>
+    <div class="field-row"><div class="field-name">First Name *</div><div class="field-body"><div class="field-value">Their first name</div></div></div>
+    <div class="field-row"><div class="field-name">Last Name *</div><div class="field-body"><div class="field-value">Their last name</div></div></div>
+    <div class="field-row"><div class="field-name">Email *</div><div class="field-body"><div class="field-value">Work email — becomes their portal login<span class="fv-note">Should match the domain ML has on file for this company.</span></div></div></div>
+    <div class="field-row"><div class="field-name">Password *</div><div class="field-body"><div class="field-value">They set their own. Gravitee enforces minimum complexity.</div></div></div>
+    <div class="d-section">What partner sees immediately after registering</div>
+    <ol class="step-list">
+      <li>Portal homepage with ML branding and their partner type tile highlighted</li>
+      <li>Go to <strong>Applications</strong> in the portal nav → their Application is already there (created by ML admin in Step 5)</li>
+      <li>Click the Application → go to <strong>Subscriptions</strong> tab</li>
+      <li>Sandbox subscription shows as <strong>Active</strong> — API key is visible</li>
+      <li>Copy the API key — this goes in <code>X-Gravitee-Api-Key</code> header for all calls</li>
+    </ol>
+    <div class="tip">✅ No "create Application" step. No "subscribe to plan" step. The partner goes from invite email → first API call in minutes.</div>
+    <div class="warn">⚠️ Partner still needs ML credentials (APIUserID + Password) for the SOAP body — these are provisioned separately by ML's ops team and communicated to the partner directly. Gravitee API key ≠ ML SOAP credentials.</div>
   </div>
 
+  <!-- ROW 2 -->
   <div class="flow-row">
     <div class="blank"><div class="blank-text">No admin action<br/>Gateway validates automatically</div></div>
     <div class="conn">
@@ -306,26 +912,40 @@ h2.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rec
     </div>
     <div class="card partner-card" onclick="tog('dB')">
       <div class="c-title"><span class="step-pill" style="background:#0891b2">2</span>Partner makes API calls</div>
-      <div class="c-sub">Uses Gravitee API key (from their Application) in the HTTP header + ML credentials in the SOAP body. Hits the sandbox backend.</div>
+      <div class="c-sub">Gravitee API key in HTTP header + ML credentials in SOAP body → gateway validates → proxies to ML backend.</div>
       <span class="badge b-partner">Gravitee validates</span>
       <span class="badge b-ml" style="margin-left:4px">ML validates SOAP creds</span>
-      <div class="c-hint">click for details</div>
+      <div class="c-hint">click for field-by-field guide</div>
     </div>
   </div>
   <div class="detail" id="dB">
-    <span class="close-x" onclick="cls('dB',event)">✕</span>
-    <div class="d-title">Step 2 — API call flow</div>
-    <div class="d-row"><div class="d-label">Gravitee API key</div><div class="d-val">In X-Gravitee-Api-Key HTTP header. Gravitee's layer — validates they're subscribed and within rate limits.</div></div>
-    <div class="d-row"><div class="d-label">ML credentials</div><div class="d-val">APIUserID + Password inside the SOAP body. ML's layer — validates the lender account.</div></div>
-    <div class="d-row"><div class="d-label">Two separate auth layers</div><div class="d-val">Gravitee key = "you're an authorized partner on this platform." ML creds = "you're a valid lender on ML's backend." Both required.</div></div>
+    <span class="close-x" onclick="cls('dB',event)">✕ close</span>
+    <div class="d-title">Step 2 — Making API Calls (two credential layers)</div>
+    <div class="d-section">Layer 1 — Gravitee API Key (HTTP header)</div>
+    <div class="field-row"><div class="field-name">Header name</div><div class="field-body"><div class="field-value"><span class="fv-input">X-Gravitee-Api-Key</span></div></div></div>
+    <div class="field-row"><div class="field-name">Header value</div><div class="field-body"><div class="field-value">The API key from partner's Application → Subscriptions tab in the portal<span class="fv-note">This proves to Gravitee that the partner is subscribed and authorized. Gravitee validates this before the request ever reaches ML.</span></div></div></div>
+    <div class="field-row"><div class="field-name">Gateway URL</div><div class="field-body"><div class="field-value"><span class="fv-input">https://[gateway-host]/upload-loan-fragment</span><span class="fv-note">The Gravitee proxy URL — not ML's direct backend URL. Partners should never call ML directly.</span></div></div></div>
+    <div class="d-section">Layer 2 — ML Credentials (inside SOAP body)</div>
+    <div class="field-row"><div class="field-name">APIUserID</div><div class="field-body"><div class="field-value">Provisioned by ML ops team per partner. Goes inside <code>&lt;up:APIUserID&gt;</code> element in SOAP body.<span class="fv-note">This is ML's own authentication layer — Gravitee passes it through without reading it.</span></div></div></div>
+    <div class="field-row"><div class="field-name">Password</div><div class="field-body"><div class="field-value">Goes inside <code>&lt;up:Password&gt;</code> element in SOAP body.</div></div></div>
+    <div class="d-section">What Gravitee checks (in order)</div>
+    <ol class="step-list">
+      <li>Is the <code>X-Gravitee-Api-Key</code> header present and valid?</li>
+      <li>Does this Application have an active subscription to this plan?</li>
+      <li>Is the partner within their rate limit?</li>
+      <li>If all pass → forwards the full SOAP request to ML backend</li>
+      <li>If any fail → returns <code>401 Unauthorized</code> or <code>429 Too Many Requests</code> — ML never sees the request</li>
+    </ol>
+    <div class="tip">If a partner gets a <strong>401</strong>: their API key is wrong or their subscription lapsed. Check Applications → [Partner App] → Subscriptions in the console. If they get a <strong>SOAP fault</strong>: the Gravitee key was fine but ML rejected their APIUserID/Password — ML credentials issue, not Gravitee.</div>
   </div>
 
+  <!-- ROW 3 -->
   <div class="flow-row">
     <div class="card admin-ongoing" onclick="tog('dC')">
       <div class="c-title">Review &amp; approve Production subscription</div>
-      <div class="c-sub">Notification arrives → admin reviews → approves or rejects. Or: pre-approve at setup if partner is already contracted.</div>
+      <div class="c-sub">Notification arrives → find in console → approve or reject.</div>
       <span class="badge b-manual">🔐 ML team decision</span>
-      <div class="c-hint">click for details</div>
+      <div class="c-hint">click for field-by-field guide</div>
     </div>
     <div class="conn">
       <div class="conn-line"></div>
@@ -334,19 +954,36 @@ h2.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rec
     </div>
     <div class="card partner-ongoing" onclick="tog('dC')">
       <div class="c-title"><span class="step-pill" style="background:#dc2626">3</span>Request Production → go live</div>
-      <div class="c-sub">Partner requests Production plan upgrade from their Application. Pending until ML approves. On approval, Production key activates.</div>
+      <div class="c-sub">Partner requests Production plan. Pending until ML approves. On approval, Production key activates.</div>
       <span class="badge b-manual">Pending → Active on approval</span>
-      <div class="c-hint">click for details</div>
+      <div class="c-hint">click for field-by-field guide</div>
     </div>
   </div>
   <div class="detail" id="dC">
-    <span class="close-x" onclick="cls('dC',event)">✕</span>
-    <div class="d-title">Step 3 — Production</div>
-    <div class="d-row"><div class="d-label">Partner action</div><div class="d-val">Application → subscribe to Production plan → status: Pending</div></div>
-    <div class="d-row"><div class="d-label">Admin action</div><div class="d-val">Notification email → API → Subscriptions → Approve or Reject with message</div></div>
-    <div class="d-row"><div class="d-label">Pre-approve option</div><div class="d-val">If ML knows the partner is contracted and ready for production, admin can pre-subscribe the Application to Production at setup — partner never has to request it.</div></div>
-    <div class="d-row"><div class="d-label">Future automation</div><div class="d-val">Webhook on approval → ML provisioning API → auto-creates prod lender account → sends ML credentials to partner</div></div>
-    <div class="d-note">This is the only gate to ML Production. No partner reaches prod without explicit ML team sign-off.</div>
+    <span class="close-x" onclick="cls('dC',event)">✕ close</span>
+    <div class="d-title">Step 3 — Production Access: Partner request + ML approval</div>
+    <div class="d-section">Partner side — requesting Production</div>
+    <ol class="step-list">
+      <li>Go to <strong>Applications</strong> → their Application → <strong>Subscriptions</strong> tab</li>
+      <li>Click <strong>+ Add Subscription</strong></li>
+      <li>Select API: Upload Loan Fragment (and/or Synergic Framework if applicable)</li>
+      <li>Select Plan: <strong>Production</strong></li>
+      <li>Click Create — subscription status shows as <strong>Pending</strong></li>
+      <li>Partner waits for ML team approval email</li>
+    </ol>
+    <div class="d-section">ML Admin side — reviewing and approving</div>
+    <div class="nav-path">APIs <span>›</span> Upload Loan Fragment <span>›</span> Plans <span>›</span> Production <span>›</span> Subscriptions</div>
+    <ol class="step-list green">
+      <li>ML admin receives email notification: "New subscription request for Production plan"</li>
+      <li>Navigate to the API → Plans → Production → Subscriptions tab</li>
+      <li>Find the pending subscription — note the Application name (partner company) and date</li>
+      <li>Verify: is this a contracted partner? Are they ready for production?</li>
+      <li>Click <strong>Accept</strong> to approve, or <strong>Reject</strong> and add a reason message</li>
+      <li>On approval: partner's Production API key activates instantly. Gravitee emails the partner.</li>
+      <li>ML ops team separately provisions Production APIUserID + Password for the partner's live lender account and sends credentials to the partner.</li>
+    </ol>
+    <div class="tip">✅ <strong>Pre-approve option:</strong> If the partner is already contracted and you know they're ready for production, you can skip this step — just subscribe their Application to the Production plan yourself in Step 5B and approve it in the same session. Partner never has to request it.</div>
+    <div class="warn">⚠️ This is the only gate to ML Production. No partner accesses the production backend without explicit ML team sign-off here.</div>
   </div>
 
 </div>
